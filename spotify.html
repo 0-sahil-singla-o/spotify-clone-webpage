@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Spotify Web Player — Millions of songs. No credit card needed.">
+  <title>Spotify – Web Player: Music for everyone</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="./assets/logo.png">
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="Spotify.css">
+</head>
+<body>
+
+<!-- ── Overlay for mobile sidebar ── -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ══════════════════════════════════════
+     MAIN LAYOUT
+     ══════════════════════════════════════ -->
+<div class="main">
+
+  <!-- ── LEFT SIDEBAR ── -->
+  <nav class="navbar" id="navbar" aria-label="Sidebar navigation">
+
+    <!-- Home / Search -->
+    <div class="navigation">
+      <div class="nav-item">
+        <i class="fa-solid fa-house" aria-hidden="true"></i>
+        <a href="#">Home</a>
+      </div>
+      <div class="nav-item">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <a href="#">Search</a>
+      </div>
+    </div>
+
+    <!-- Library -->
+    <div class="library-section">
+
+      <div class="head">
+        <button id="library-btn" aria-label="Your library">
+          <img src="./assets/library_icon.png" alt="" aria-hidden="true" width="22" height="22">
+          <span>Your library</span>
+        </button>
+        <div class="lib-icons">
+          <button id="add" aria-label="Add to library">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+          </button>
+          <button id="arrow" aria-label="Expand library">
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Create playlist prompt -->
+      <div class="lib-card">
+        <div class="lib-card-body">
+          <div class="lib-text">
+            <h4>Create your first playlist</h4>
+            <p>It's easy, we will help you</p>
+          </div>
+          <button id="playlist">Create playlist</button>
+        </div>
+      </div>
+
+      <!-- Find podcasts prompt -->
+      <div class="lib-card">
+        <div class="lib-card-body">
+          <div class="lib-text">
+            <h4>Let's find some podcasts to follow</h4>
+            <p>We'll keep you updated on new episodes</p>
+          </div>
+          <button id="podcast">Browse podcasts</button>
+        </div>
+      </div>
+
+    </div><!-- /library-section -->
+  </nav><!-- /navbar -->
+
+  <!-- ── MAIN CONTENT ── -->
+  <div class="content" id="mainContent">
+
+    <!-- Sticky header -->
+    <header class="content-header">
+      <div class="sticky-nav">
+        <!-- Back / Forward -->
+        <div class="nav-arrows">
+          <button class="nav-arrow-btn" aria-label="Go back">
+            <img src="./assets/backward_icon.png" alt="Back" width="14" height="14">
+          </button>
+          <button class="nav-arrow-btn" id="forward-btn" aria-label="Go forward">
+            <img src="./assets/forward_icon.png" alt="Forward" width="14" height="14">
+          </button>
+        </div>
+
+        <!-- Right actions -->
+        <div class="nav-actions">
+          <!-- Hamburger (mobile) -->
+          <button class="hamburger-btn" id="hamburger" aria-label="Open sidebar" aria-expanded="false">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+          <button id="premium">Explore Premium</button>
+          <button id="install" aria-label="Install app">
+            <i class="fa-solid fa-circle-down" aria-hidden="true"></i>
+            <span>Install App</span>
+          </button>
+          <button id="notifications" aria-label="Notifications">
+            <i class="fa-regular fa-bell" aria-hidden="true"></i>
+          </button>
+          <button id="user" aria-label="Profile">
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter tabs -->
+      <div class="filter-tabs" role="tablist" aria-label="Content filter">
+        <button id="all" role="tab" aria-selected="true" class="active-tab">All</button>
+        <button id="music-tab" class="tab-btn" role="tab" aria-selected="false">Music</button>
+        <button id="pod-tab" class="tab-btn" role="tab" aria-selected="false">Podcasts</button>
+      </div>
+    </header>
+
+    <!-- ═══ CONTENT CARDS ═══ -->
+    <main class="cards-container">
+
+      <!-- Made for Sahil -->
+      <section class="card-section" aria-labelledby="h-made-for">
+        <div class="section-header">
+          <h2 id="h-made-for"><a href="#">Made for Sahil</a></h2>
+          <a href="#" class="show-all-link">Show all</a>
+        </div>
+        <div class="music-grid">
+
+          <div class="music-card" tabindex="0">
+            <div class="card-img-wrap">
+              <img src="./assets/phonk.jpg" alt="Phonk music" loading="lazy">
+              <button class="play-btn" aria-label="Play Phonk music">
+                <i class="fa-solid fa-play" aria-hidden="true"></i>
+              </button>
+            </div>
+            <h4>Phonk music</h4>
+            <span>Slowed music and light phonk vibes</span>
+          </div>
+
+          <div class="music-card" tabindex="0">
+            <div class="card-img-wrap">
+              <img src="./assets/anime.jpg" alt="Anime music" loading="lazy">
+              <button class="play-btn" aria-label="Play Anime music">
+                <i class="fa-solid fa-play" aria-hidden="true"></i>
+              </button>
+            </div>
+            <h4>Anime music</h4>
+            <span>Japanese Anime Songs</span>
+          </div>
+
+          <div class="music-card" tabindex="0">
+            <div class="card-img-wrap">
+              <img src="./assets/ghibli music.jpg" alt="Ghibli movies music" loading="lazy">
+              <button class="play-btn" aria-label="Play Ghibli movies music">
+                <i class="fa-solid fa-play" aria-hidden="true"></i>
+              </button>
+            </div>
+            <h4>Ghibli movies music</h4>
+            <span>Studio Ghibli: Anime...</span>
+          </div>
+
+          <div class="music-card" tabindex="0">
+            <div class="card-img-wrap">
+              <img src="./assets/ldr.jpg" alt="Lana del rey top hits" loading="lazy">
+              <button class="play-btn" aria-label="Play Lana Del Rey">
+                <i class="fa-solid fa-play" aria-hidden="true"></i>
+              </button>
+            </div>
+            <h4>Lana del rey top..</h4>
+            <span>Lana Del Rey's highly acclaimed...</span>
+          </div>
+
+          <div class="music-card" tabindex="0">
+            <div class="card-img-wrap">
+              <img src="./assets/lofi beats.jpg" alt="Lofi beats" loading="lazy">
+              <button class="play-btn" aria-label="Play Lofi beats">
+                <i class="fa-solid fa-play" aria-hidden="true"></i>
+              </button>
+            </div>
+            <h4>Lofi beats</h4>
+            <span>Lofi Girl – beats to relax</span>
+          </div>
+
+          <div class="music-card" tabindex="0">
+            <div class="card-img-wrap">
+              <img src="./assets/one piece red.jpg" alt="One Piece Film Red" loading="lazy">
+              <button class="play-btn" aria-label="Play One Piece Film Red">
+                <i class="fa-solid fa-play" aria-hidden="true"></i>
+              </button>
+            </div>
+            <h4>ONE PIECE FILM RED</h4>
+            <span>One Piece Film Red OST</span>
+          </div>
+
+          <div class="music-card" tabindex="0">
+            <div class="card-img-wrap">
+              <img src="./assets/one shot.jpg" alt="OneShot OST" loading="lazy">
+              <button class="play-btn" aria-label="Play OneShot OST">
+                <i class="fa-solid fa-play" aria-hidden="true"></i>
+              </button>
+            </div>
+            <h4>OneShot OST</h4>
+            <span>OneShot Original Soundtrack</span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Recently Played -->
+      <section class="card-section" aria-labelledby="h-recently">
+        <div class="section-header">
+          <h2 id="h-recently"><a href="#">Recently played</a></h2>
+        </div>
+        <div class="music-grid">
+
+          <div class="music-card" tabindex="0">
+            <div class="card-img-wrap">
+              <img src="./assets/memory reboot.jpg" alt="Memory Reboot" loading="lazy">
+              <button class="play-btn" aria-label="Play Memory Reboot">
+                <i class="fa-solid fa-play" aria-hidden="true"></i>
+              </button>
+            </div>
+            <h4>Memory reboot</h4>
+            <span>Memory Reboot – VØJ, Narvent</span>
+          </div>
+
+          <div class="music-card" tabindex="0">
+            <div class="card-img-wrap">
+              <img src="./assets/Fashion.jpg" alt="FΛSHION" loading="lazy">
+              <button class="play-btn" aria-label="Play FΛSHION">
+                <i class="fa-solid fa-play" aria-hidden="true"></i>
+              </button>
+            </div>
+            <h4>FΛSHION</h4>
+            <span>FΛSHION – Britney Manson</span>
+          </div>
+
+          <div class="music-card" tabindex="0">
+            <div class="card-img-wrap">
+              <img src="./assets/do it.jpg" alt="I'll Do It" loading="lazy">
+              <button class="play-btn" aria-label="Play I'll Do It">
+                <i class="fa-solid fa-play" aria-hidden="true"></i>
+              </button>
+            </div>
+            <h4>I'll Do It</h4>
+            <span>I'll Do It – song and lyrics</span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Recommended for today -->
+      <section class="card-section" aria-labelledby="h-recommended">
+        <div class="section-header">
+          <h2 id="h-recommended"><a href="#">Recommended for today</a></h2>
+          <a href="#" class="show-all-link">Show all</a>
+        </div>
+        <div class="music-grid">
+
+          <div class="music-card" tabindex="0">
+            <div class="card-img-wrap">
+              <img src="./assets/ecstacy.jpg" alt="SUICIDAL-IDOL ecstacy" loading="lazy">
+              <button class="play-btn" aria-label="Play ecstacy">
+                <i class="fa-solid fa-play" aria-hidden="true"></i>
+              </button>
+            </div>
+            <h4>SUICIDAL-IDOL</h4>
+            <span>ecstacy – SUICIDAL-IDOL</span>
+          </div>
+
+          <div class="music-card" tabindex="0">
+            <div class="card-img-wrap">
+              <img src="./assets/flux.jpg" alt="Fluxxwave" loading="lazy">
+              <button class="play-btn" aria-label="Play Fluxxwave">
+                <i class="fa-solid fa-play" aria-hidden="true"></i>
+              </button>
+            </div>
+            <h4>Fluxxwave</h4>
+            <span>Fluxxwave [RXDXVIL Remix]</span>
+          </div>
+
+          <div class="music-card" tabindex="0">
+            <div class="card-img-wrap">
+              <img src="./assets/sleepwalker.jpg" alt="Sleepwalker" loading="lazy">
+              <button class="play-btn" aria-label="Play Sleepwalker">
+                <i class="fa-solid fa-play" aria-hidden="true"></i>
+              </button>
+            </div>
+            <h4>Sleepwalker</h4>
+            <span>Sleepwalker – Deluxe Edition</span>
+          </div>
+
+          <div class="music-card" tabindex="0">
+            <div class="card-img-wrap">
+              <img src="./assets/snowfall.jpg" alt="Snowfall" loading="lazy">
+              <button class="play-btn" aria-label="Play Snowfall">
+                <i class="fa-solid fa-play" aria-hidden="true"></i>
+              </button>
+            </div>
+            <h4>Snowfall</h4>
+            <span>Snowfall – THOM Extended</span>
+          </div>
+
+          <div class="music-card" tabindex="0">
+            <div class="card-img-wrap">
+              <img src="./assets/soul.jpg" alt="The Lost Soul Down" loading="lazy">
+              <button class="play-btn" aria-label="Play The Lost Soul Down">
+                <i class="fa-solid fa-play" aria-hidden="true"></i>
+              </button>
+            </div>
+            <h4>The Lost soul down</h4>
+            <span>Nbsplv – The Lost Soul Down</span>
+          </div>
+
+          <div class="music-card" tabindex="0">
+            <div class="card-img-wrap">
+              <img src="./assets/drwoning.jpg" alt="Drowning" loading="lazy">
+              <button class="play-btn" aria-label="Play Drowning">
+                <i class="fa-solid fa-play" aria-hidden="true"></i>
+              </button>
+            </div>
+            <h4>Drowning</h4>
+            <span>Drowning – A Boogie Wit da Hoodie</span>
+          </div>
+
+          <div class="music-card" tabindex="0">
+            <div class="card-img-wrap">
+              <img src="./assets/one.jpg" alt="One of the girls" loading="lazy">
+              <button class="play-btn" aria-label="Play One of the girls">
+                <i class="fa-solid fa-play" aria-hidden="true"></i>
+              </button>
+            </div>
+            <h4>One of the girls</h4>
+            <span>The Weeknd, JENNIE &amp; Lily-Rose Depp</span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Spotify Original Podcasts -->
+      <section class="card-section" aria-labelledby="h-podcasts">
+        <div class="section-header">
+          <h2 id="h-podcasts"><a href="#">Spotify original podcasts</a></h2>
+          <a href="#" class="show-all-link">Show all</a>
+        </div>
+        <div class="music-grid">
+
+          <div class="music-card" tabindex="0">
+            <div class="card-img-wrap">
+              <img src="./assets/triggered insaan.jpg" alt="True Story Bro!" loading="lazy">
+              <button class="play-btn" aria-label="Play True Story Bro!">
+                <i class="fa-solid fa-play" aria-hidden="true"></i>
+              </button>
+            </div>
+            <h4>True Story Bro!</h4>
+            <span>Spotify</span>
+          </div>
+
+          <div class="music-card" tabindex="0">
+            <div class="card-img-wrap">
+              <img src="./assets/mythpat.jpg" alt="The Mythpat Podcast" loading="lazy">
+              <button class="play-btn" aria-label="Play The Mythpat Podcast">
+                <i class="fa-solid fa-play" aria-hidden="true"></i>
+              </button>
+            </div>
+            <h4>The Mythpat Podcast</h4>
+            <span>Spotify Studios</span>
+          </div>
+
+          <div class="music-card" tabindex="0">
+            <div class="card-img-wrap">
+              <img src="./assets/ranveer.jpg" alt="The Ranveer Show" loading="lazy">
+              <button class="play-btn" aria-label="Play The Ranveer Show">
+                <i class="fa-solid fa-play" aria-hidden="true"></i>
+              </button>
+            </div>
+            <h4>The Ranveer Show</h4>
+            <span>BeerBiceps</span>
+          </div>
+
+          <div class="music-card" tabindex="0">
+            <div class="card-img-wrap">
+              <img src="./assets/distractible.jpg" alt="Distractible Podcast" loading="lazy">
+              <button class="play-btn" aria-label="Play Distractible Podcast">
+                <i class="fa-solid fa-play" aria-hidden="true"></i>
+              </button>
+            </div>
+            <h4>Distractible Podcast</h4>
+            <span>Distractible</span>
+          </div>
+
+          <div class="music-card" tabindex="0">
+            <div class="card-img-wrap">
+              <img src="./assets/joe.png" alt="The Joe Rogan Experience" loading="lazy">
+              <button class="play-btn" aria-label="Play The Joe Rogan Experience">
+                <i class="fa-solid fa-play" aria-hidden="true"></i>
+              </button>
+            </div>
+            <h4>The Joe Rogan...</h4>
+            <span>Joe Rogan</span>
+          </div>
+
+          <div class="music-card" tabindex="0">
+            <div class="card-img-wrap">
+              <img src="./assets/bhaskar.jpg" alt="Bhaskar Bose Podcast" loading="lazy">
+              <button class="play-btn" aria-label="Play Bhaskar Bose Podcast">
+                <i class="fa-solid fa-play" aria-hidden="true"></i>
+              </button>
+            </div>
+            <h4>Bhaskar Bose [Hindi]</h4>
+            <span>Bhaskar Bose</span>
+          </div>
+
+          <div class="music-card" tabindex="0">
+            <div class="card-img-wrap">
+              <img src="./assets/one of the girls.jpg" alt="One of the girls" loading="lazy">
+              <button class="play-btn" aria-label="Play One of the girls">
+                <i class="fa-solid fa-play" aria-hidden="true"></i>
+              </button>
+            </div>
+            <h4>One of the girls</h4>
+            <span>The Weeknd, JENNIE &amp; Lily-Rose Depp</span>
+          </div>
+
+        </div>
+      </section>
+
+    </main><!-- /cards-container -->
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div class="footer-links">
+          <div class="footer-col">
+            <p>Company</p>
+            <a href="#">About</a>
+            <a href="#">Jobs</a>
+            <a href="#">For the record</a>
+          </div>
+          <div class="footer-col">
+            <p>Communities</p>
+            <a href="#">For Artists</a>
+            <a href="#">Developers</a>
+            <a href="#">Advertising</a>
+            <a href="#">Investors</a>
+            <a href="#">Vendors</a>
+          </div>
+          <div class="footer-col">
+            <p>Useful links</p>
+            <a href="#">Support</a>
+            <a href="#">Free mobile app</a>
+          </div>
+          <div class="footer-col">
+            <p>Spotify plans</p>
+            <a href="#">Premium individual</a>
+            <a href="#">Premium Duo</a>
+            <a href="#">Premium Family</a>
+            <a href="#">Premium Student</a>
+            <a href="#">Spotify Free</a>
+          </div>
+        </div>
+        <div class="footer-social">
+          <button class="social-btn" aria-label="Instagram">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          </button>
+          <button class="social-btn" aria-label="Twitter / X">
+            <i class="fa-brands fa-twitter" aria-hidden="true"></i>
+          </button>
+          <button class="social-btn" aria-label="Facebook">
+            <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <nav class="footer-bottom-links" aria-label="Legal links">
+          <a href="#">Legal</a>
+          <a href="#">Safety and privacy center</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Cookies</a>
+          <a href="#">About ads</a>
+          <a href="#">Accessibility</a>
+        </nav>
+        <span class="copyright">© 2024 Spotify AB</span>
+      </div>
+    </footer>
+
+  </div><!-- /content -->
+
+</div><!-- /main -->
+
+<!-- ════════════════════════════════════════
+     MUSIC PLAYER (fixed bottom)
+     ════════════════════════════════════════ -->
+<div class="music-player" role="region" aria-label="Music player">
+
+  <!-- Green banner -->
+  <div class="player-green-bar">
+    <i class="fa-regular fa-file-audio" aria-hidden="true"></i>
+    <a href="#">Playing on Web Player (Chrome)</a>
+  </div>
+
+  <!-- Main player -->
+  <div class="player-main">
+
+    <!-- Now playing -->
+    <div class="now-playing">
+      <div class="album-art">
+        <img src="./assets/ecstacy.jpg" alt="Ecstacy by Suicidal Idol" width="56" height="56">
+      </div>
+      <div class="track-info">
+        <a href="#" class="track-name">Ecstacy</a>
+        <a href="#" class="track-artist">Suicidal Idol</a>
+      </div>
+      <button class="add-to-library" aria-label="Save to your liked songs">
+        <i class="fa-regular fa-square-plus" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <!-- Controls -->
+    <div class="player-controls">
+      <div class="control-buttons">
+        <button class="ctrl-btn ctrl-sm" aria-label="Shuffle">
+          <img src="./assets/player_icon1.png" alt="" aria-hidden="true">
+        </button>
+        <button class="ctrl-btn ctrl-md" aria-label="Previous track">
+          <img src="./assets/player_icon2.png" alt="" aria-hidden="true">
+        </button>
+        <button class="ctrl-btn ctrl-lg" aria-label="Play / Pause">
+          <img src="./assets/player_icon3.png" alt="" aria-hidden="true">
+        </button>
+        <button class="ctrl-btn ctrl-md" aria-label="Next track">
+          <img src="./assets/player_icon4.png" alt="" aria-hidden="true">
+        </button>
+        <button class="ctrl-btn ctrl-sm" aria-label="Repeat">
+          <img src="./assets/player_icon5.png" alt="" aria-hidden="true">
+        </button>
+      </div>
+      <div class="progress-bar-row">
+        <span class="time-label">0:00</span>
+        <div class="progress-bar-wrap">
+          <input type="range" min="0" max="100" value="0" aria-label="Song progress">
+        </div>
+        <span class="time-label">1:59</span>
+      </div>
+    </div>
+
+    <!-- Extra controls -->
+    <div class="player-extras">
+      <button class="extra-btn" aria-label="Now Playing view">
+        <i class="fa-regular fa-circle-play" aria-hidden="true"></i>
+      </button>
+      <button class="extra-btn" aria-label="Lyrics">
+        <i class="fa-solid fa-microphone" aria-hidden="true"></i>
+      </button>
+      <button class="extra-btn" aria-label="Queue">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <button class="extra-btn" aria-label="Connect to a device">
+        <i class="fa-solid fa-computer" aria-hidden="true"></i>
+      </button>
+      <div class="volume-control">
+        <button class="extra-btn" aria-label="Mute">
+          <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+        </button>
+        <input type="range" min="0" max="100" value="70" aria-label="Volume">
+      </div>
+      <button class="extra-btn" aria-label="Mini player">
+        <i class="fa-solid fa-window-maximize" aria-hidden="true"></i>
+      </button>
+      <button class="extra-btn" aria-label="Full screen">
+        <i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i>
+      </button>
+    </div>
+
+  </div><!-- /player-main -->
+
+</div><!-- /music-player -->
+
+<!-- ════════════════════════════════════════
+     MOBILE BOTTOM NAVIGATION
+     ════════════════════════════════════════ -->
+<nav class="mobile-nav" aria-label="Mobile navigation">
+  <a href="#" class="mobile-nav-item active">
+    <i class="fa-solid fa-house" aria-hidden="true"></i>
+    <span>Home</span>
+  </a>
+  <a href="#" class="mobile-nav-item">
+    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    <span>Search</span>
+  </a>
+  <a href="#" class="mobile-nav-item">
+    <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+    <span>Library</span>
+  </a>
+  <a href="#" class="mobile-nav-item">
+    <i class="fa-solid fa-user" aria-hidden="true"></i>
+    <span>Profile</span>
+  </a>
+</nav>
+
+<!-- ════════════════════════════════════════
+     SCRIPTS
+     ════════════════════════════════════════ -->
+<script>
+  /* ── Hamburger / Sidebar toggle ── */
+  const hamburger = document.getElementById('hamburger');
+  const navbar    = document.getElementById('navbar');
+  const overlay   = document.getElementById('sidebarOverlay');
+
+  function openSidebar() {
+    navbar.classList.add('sidebar-open');
+    overlay.classList.add('active');
+    hamburger.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeSidebar() {
+    navbar.classList.remove('sidebar-open');
+    overlay.classList.remove('active');
+    hamburger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  hamburger.addEventListener('click', () =>
+    navbar.classList.contains('sidebar-open') ? closeSidebar() : openSidebar()
+  );
+  overlay.addEventListener('click', closeSidebar);
+
+  /* ── Filter tabs active state ── */
+  const tabBtns = document.querySelectorAll('.filter-tabs button');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => {
+        b.classList.remove('active-tab');
+        b.removeAttribute('aria-selected');
+      });
+      btn.classList.add('active-tab');
+      btn.setAttribute('aria-selected', 'true');
+    });
+  });
+
+  /* ── Mobile nav active state ── */
+  const mobileNavItems = document.querySelectorAll('.mobile-nav-item');
+  mobileNavItems.forEach(item => {
+    item.addEventListener('click', () => {
+      mobileNavItems.forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
